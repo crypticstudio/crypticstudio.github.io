@@ -88,3 +88,14 @@ document.querySelectorAll('.youtube-player').forEach(player => {
     player.replaceChildren(frame);
   });
 });
+// Start a film by clicking anywhere on the frame. Browsers only toggle playback
+// on click after the video has loaded once, so handle the very first click here.
+document.querySelectorAll('video.film').forEach(video => {
+  function firstClick(event) {
+    if (!video.paused) return;
+    event.preventDefault();
+    video.play().catch(() => {});
+  }
+  video.addEventListener('click', firstClick);
+  video.addEventListener('play', () => video.removeEventListener('click', firstClick), { once: true });
+});
